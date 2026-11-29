@@ -1,11 +1,14 @@
-# Pull the baseimage.
-FROM jlesage/baseimage-gui:alpine-3.23-v4
+FROM jlesage/baseimage-gui:debian-13-v4
 
-# Install xterm.
-RUN add-pkg virt-manager
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        virt-manager \
+        libvirt-clients \
+        openssh-client \
+        dbus-x11 \
+        gir1.2-spiceclientgtk-3.0 \
+        fonts-dejavu-core \
+        ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
 
-# Copy the start script.
 COPY startapp.sh /startapp.sh
-
-# Set the application name.
-RUN set-cont-env APP_NAME "virt-manager"
+RUN chmod +x /startapp.sh && set-cont-env APP_NAME "virt-manager"

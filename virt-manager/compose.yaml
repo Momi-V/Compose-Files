@@ -3,10 +3,10 @@ services:
     build: .
     container_name: virt-manager
     ports:
-      - 5800:5800
+      - 5801:5800
     environment:
-      - USER_ID=1000
-      - GROUP_ID=100
-    restart: unless-stopped
+      - USER_ID=568
+      - GROUP_ID=568
+      - TZ=Europe/Berlin
     volumes:
-      - /var/run/libvirt:/var/run/libvirt:rw
+      - /mnt/goFlash/docker/virt-manager:/config

@@ -1,6 +1,6 @@
 services:
   virt-manager:
-    build: .
+    build: https://github.com/Momi-V/Compose-Files.git#main:virt-manager
     container_name: virt-manager
     ports:
       - 5801:5800

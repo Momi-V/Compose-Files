@@ -1,2 +1,2 @@
 #!/bin/sh
-exec /usr/bin/virt-manager
+exec dbus-run-session -- virt-manager --no-fork
